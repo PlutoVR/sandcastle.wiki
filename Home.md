@@ -7,14 +7,13 @@
 * [Introduction](#introduction)
 * [Architecture Overview](#architecture-overview)
 * [WebXR: General](#webxr-general)
-* [WebXR: Input Handling](#webxr-input-handling)
+* [WebXR: Input](#webxr-input)
 * [Scene Navigation](#scene-navigation)
 * [State and Event Handling](#state-and-event-handling)
 * [Physics](#physics)
 * [Networking](#networking)
-* [Build Process/Asset Pipeline](#build-process-asset-pipeline)
-
-* [Contributing/TODO](#contributing-todo)
+* [Build Process/Asset Pipeline](#build-process--asset-pipeline)
+* [Contributing/TODO](#contributing--todo)
 
 ---
 ---
