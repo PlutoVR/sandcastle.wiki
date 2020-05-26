@@ -1,11 +1,10 @@
 ![logo](./sandcastlexr.png)
 
-# Welcome to the Sandcastle Wiki
+# Home
 
 ## Table of Contents
 
 * [Introduction](#introduction)
-
 * [Architecture Overview](#architecture-overview)
 * [WebXR: General](#webxr-general)
 * [WebXR: Input Handling](#webxr-input-handling)
