@@ -38,7 +38,7 @@ Sandcastle is _**very much**_ a work in progress and while best efforts will be 
 
 If you're familiar with threejs, you're basically already familiar with Sandcastle. Aside from simple, hopefully intuitive modularization, a sandcastle app is essentially a WebXR-ready threejs app with a few extra features.
 
-Sandcastle's fundamentally live in `src/components/engine/`. A good place to start grokking Sandcastle is `./src/components/engine/engine.js`. Fundamentally, here is where the main render loop updates the rendering, physics, networking and XR inputs, as well as _any_ function called `Update()` on any Scene object (note the **capital U in Update()**, to disambiguate your custom update methods from several update methods already built into ThreeJS).
+Sandcastle's fundamentally live in `src/components/engine/`. A good place to start grokking Sandcastle is `./src/components/engine/engine.js`. This is where the main render loop lives with updates every frame to the rendering, physics, networking and XR inputs, as well as _any_ function called `Update()` on any Scene object (note the **capital U in Update()**, to disambiguate your custom update methods from several update methods already built into ThreeJS).
 
 Modifying this file directly is inadvisable - you can create your own Update() methods wherever you want and they'll get called every frame.
 
@@ -47,7 +47,7 @@ Beyond that, things live where you'll expect them. Physics in `physics.js`, XR I
 `engine.js` also implements an "Engine Editor Camera" of the kind you'd expect in a game engine (for easy scene traversal when working on your app), and decides which scene is loaded into the app. It defaults to using `./src/scenes/defaultScene"`.
 
 # WebXR: General
-`./src/components/engine/util/SessionHandler.js` is a slight modification of threeJS's "VR Button", that handles graceful entry and exit out of WebXR. You certainly don't have to use it but as of the time of writing, most WebXR scenes do. The default scene has it by default. 
+`./src/components/engine/util/SessionHandler.js` is a slight modification of threeJS's "VR Button", that handles graceful entry and exit out of WebXR. You certainly don't have to use it but as of the time of writing, most WebXR scenes do. 
 
 The main modification `SessionHandler` adds to that button's functionality is calling the custom event `xrsessionstarted` on the state component, which in turn informs the `xrinput` component. 
 
