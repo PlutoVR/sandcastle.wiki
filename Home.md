@@ -86,19 +86,19 @@ You can maintain state however you want, but a global `state` singleton is avail
 
 ```javascript
 // is an XR session currently in progress?
-this.xrSession 
+state.xrSession 
 
 // a reference to the WebXR inputs
-this.controllers 
+state.controllers 
 
 // an easy "pause" toggle to pause physics updates and/or anything else you'd want to implement
-this.isPaused 
+state.isPaused 
 
 // a reference to the current XR session
-this.currentSession  
+state.currentSession  
 
 // physics debug view toggle
-this.debugPhysics 
+state.debugPhysics 
 ```
 
 ## Event Handling
