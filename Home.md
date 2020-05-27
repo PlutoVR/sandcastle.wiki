@@ -4,18 +4,28 @@
 
 ## Table of Contents
 
-* [Introduction](#introduction)
+[Introduction](#introduction)
 
-* [Architecture Overview](#architecture-overview)
-* [WebXR: General](#webxr-general)
-* [WebXR: Input Handling](#webxr-input-handling)
-* [Scene Navigation](#scene-navigation)
-* [State and Event Handling](#state-and-event-handling)
-* [Physics](#physics)
-* [Networking](#networking)
-* [Build Process/Asset Pipeline](#build-process-asset-pipeline)
+[**Important: Browsers, Tooling and the Current State of WebXR**](#important)
 
-* [Contributing/TODO](#contributing-todo)
+[Architecture Overview](#architecture-overview)
+
+[WebXR: General](#webxr-general)
+
+[WebXR: Input Handling](#webxr-input-handling)
+
+[Scene Navigation](#scene-navigation)
+
+[State and Event Handling](#state-and-event-handling)
+
+[Physics](#physics)
+
+[Networking](#networking)
+
+[Build Process/Asset Pipeline](#build-process--asset-pipeline)
+
+
+[Contributing/TODO](#contributing--todo)
 
 ---
 ---
@@ -33,6 +43,24 @@ Sandcastle is firmly rooted in [threejs](https://threejs.org) and does not aim t
 Additionally, if you have experience with a realtime 3D engine like Unity, UE4 or Godot you'll find that much of your thinking will translate well to Sandcastle. Indeed, it's created with those paradigms in mind and aims to mitigate the pains of onboarding to WebXR (and, indeed, Javascript) by providing familiar mental models as much as possible.
 
 Sandcastle is _**very much**_ a work in progress and while best efforts will be made to keep this wiki up to date, some information here may change over time.
+
+# Important: Browsers, Tooling and the Current State of WebXR
+
+As of the time of writing, WebXR is a promising new standard for the immersive web that isn't without its growing pains. While eventual mainstream browser adoption is all but guaranteed, the current state of the art presents a few pitfalls and gotchas around experiencing WebXR content on the web. (This problem isn't unique to Sandcastle or any other library for that matter.) It's important to understand that hardware type, operating system and browser choice can all affect the chances of success and finding a path forward can sometimes be nontrivial. 
+
+* As a good sanity check, before any WebXR work always verify you can run the [WebXR Samples](https://immersive-web.github.io/webxr-samples/) on your chosen platforms. These are the authoritative code samples of the spec - written by its authors - and if they don't work for you, chances are nothing else will, either.
+
+## Desktop WebXR:
+* As of the time of writing, Firefox only supports **WebVR**, the previous standard for spatial computing on the web, and will still _seem to_ support many WebXR experiences through polyfills that "translate" the code to WebVR. _This isn't a safe and future-proof practice_ and, as of the time of writing, you're probably better off using another browser.
+
+* Chrome is [fairly advanced](https://caniuse.com/#feat=webxr) in its WebXR Support but not without hiccups. For example, lately support for the Oculus Runtime has been dropped in favor of the OpenXR Runtime which Oculus will roll out soon (but not now). As a result, using WebXR on latest Chrome/Desktop/Oculus currently requires launching Chrome with [specific flags](https://twitter.com/michaelhazani/status/1263615036146278405?s=20).
+
+* [Metachromium](https://metachromium.com/) is a new spatial-first browser which enables not just WebXR but actual AR-in-VR (which Sandcastle defaults to enabling by providing transparent background in the renderer). Ecosystem-wise it's part of the [Webaverse](https://webaverse.com/) initiative. Iteration on Sandcastle projects with Metachromium is currently the most robust, hassle-free and effective means of working on WebXR I know. You can download it [here](https://github.com/webaverse/metachromium-bin) or joing the [Exokit Discord](https://discord.gg/9M8awV8) to request a free Steam key.
+
+* Finally, Firefox and Chrome have a useful [WebXR Browser Extension](https://blog.mozvr.com/webxr-emulator-extension/) that provides the basic features of many of the popular headset currently on the market. Note that the implementation is partial and - in particular - input data is lacking/nonexistent. While you'll get headset and controller position, rotation and some events, you won't be able to simulate the Gamepad API (buttons/joysticks) and get false negatives if you poll for those.
+
+## Mobile WebXR:
+* Currently, WebXR works pretty much out of the box on the [Oculus Browser](https://developer.oculus.com/documentation/oculus-browser/) and [Firefox Reality](https://mixedreality.mozilla.org/firefox-reality/). It may work well on other mobile XR browsers as well - if you're interested in any particular combo of hardware, environment and browser, you're advised to look up _recent_ information about it as the state of WebXR is constantly in flux.
 
 # Architecture Overview
 
