@@ -12,7 +12,7 @@
 
 [WebXR: General](#webxr-general)
 
-[WebXR: Input Handling](#webxr-input-handling)
+[WebXR: Input](#webxr-input)
 
 [Scene Navigation](#scene-navigation)
 
