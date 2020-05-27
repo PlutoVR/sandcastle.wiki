@@ -6,7 +6,7 @@
 
 [Introduction](#introduction)
 
-[**Important: Browsers, Tooling and the Current State of WebXR**](#important)
+[**Important: Browsers, Tooling and the Current State of WebXR**](#important-browsers-tooling-and-the-current-state-of-webxr)
 
 [Architecture Overview](#architecture-overview)
 
