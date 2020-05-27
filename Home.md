@@ -77,7 +77,7 @@ Beyond that, things live where you'll expect them. Physics in `physics.js`, XR I
 # WebXR: General
 `./src/components/engine/util/SessionHandler.js` is a slight modification of threeJS's "VR Button", that handles graceful entry and exit out of WebXR. You certainly don't have to use it but as of the time of writing, most WebXR scenes do. 
 
-The main modification `SessionHandler` adds to that button's functionality is calling the custom event `xrsessionstarted` on the state component, which in turn informs the `xrinput` component. 
+The main modification `SessionHandler` adds to that button's functionality is calling the custom event `xrsessionstarted` on the state component, which in turn informs the `XRInput` component. 
 
 # WebXR: Input
 
@@ -96,7 +96,8 @@ XRInput.connected();
 XRInput.disconnected();
 ```
 
-The controllers are also available on `state.controllers` and you can find an example of gamepad data polling in the `debugOutput` method. Again, it is recommended to work in your scene (or another component) and subscribe to methods / poll data from there, rather than in the engine's innards. 
+The controllers and controllerGrips are available on `XRInput.controllers` and `XRInput.controllerGrips`. The former and latter are useful for different purposes - read more [here](https://threejs.org/docs/#api/en/renderers/webxr/WebXRManager.getControllerGrip). As a quick example of the differences, we poll gamepad data from XRInput.controllers, but use XRInput.controllerGrips to create controller RigidBodies. (You can find an example of gamepad data polling in the `debugOutput` method.) 
+Again, it is recommended to work in your scene (or another component) and subscribe to methods / poll data from there, rather than in the engine's innards. 
 
 # Scene Navigation
 
@@ -114,10 +115,7 @@ You can maintain state however you want, but a global `state` singleton is avail
 
 ```javascript
 // is an XR session currently in progress?
-state.xrSession 
-
-// a reference to the WebXR inputs
-state.controllers 
+state.isXRSession 
 
 // an easy "pause" toggle to pause physics updates and/or anything else you'd want to implement
 state.isPaused 
