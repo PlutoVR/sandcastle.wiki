@@ -164,7 +164,54 @@ Physics implementation - and particularly networked physics - is still very much
 
 # Networking
 
-Sandcastle implements Takahiro's [ThreeNetwork](http://takahirox.github.io/ThreeNetworkDemo/), an easy-to-use networking library for threejs. It is *not* intended for production or anything beyond simple shared user experiences, as the tradeoff is robust scalability and sound infrastructure for out-of-the-box ease-of-use. In its current implementation it relies on WebRTC via PeerJS, and enables the instant networking of ThreeJS objects. The API relies fundamentally on `addLocalObject()`, `addRemoteObject()` and `addSharedObject()` - see Takahiro's original repo for more information, and the Block Tower example for a simple implementation.
+Sandcastle implements Takahiro's [ThreeNetwork](http://takahirox.github.io/ThreeNetworkDemo/), an elegant and small networking library for threejs. In the implementation's foundation are WebRTC and a Firebase signaling server.
+It is *not* intended for production or anything beyond simple shared user experiences, as the tradeoff is robust scalability and sound infrastructure for out-of-the-box ease-of-use. The main method is currently AddSharedObject() on any threejs scene object. A sample usage of the API:
+
+```javascript
+import { PeerConnection } from '../../engine/networking/PeerConnection'
+
+...
+
+const scene = new Scene();
+const networking = new PeerConnection(scene);
+```
+Then, when you wish to add a shared object - for example, `MyObject`:
+
+```javsacript
+networking.remoteSync.addSharedObject(MyObject);
+
+// don't forget to also call
+scene.add(MyObject);
+```
+note that due to the nature of the component, shared objects can't be created until an initial connection has been made to the signaling server. Therefore it is a good practice to encapsulate your scene in an initiation function, then call it when the `peerconnected` event has been called, for example:
+
+```javascript
+import { Scene } from "three";
+import { PeerConnection } from '../../engine/networking/PeerConnection'
+
+...
+
+const scene = new Scene();
+const networking = new PeerConnection(scene);
+
+scene.initGame = () =>
+{
+  // various scene setup actions
+}
+
+...
+
+state.eventHandler.addEventListener("peerconnected", (e) =>
+{
+    scene.initGame();
+});
+```
+You can look at `src/components/engine/networking/PeerConnection.js` to see what happens under the hood. For production-grade apps it's _highly_ recommend you substitute the given Firebase credentials which are shared among all who clone Sandcastle.
+
+### Usage
+on launch, a link to the shared experience appears at the bottom of the page. Anyone who opens the link has access to the same experience, with any components that have been called `addSharedObject()` on being shared.
+
+See Takahiro's original repo for more information, and the `src/scenes/networkedTower/scene.js` for a simple example of using networked controllers. 
 
 Streaming, further API clarification, docs: still very much a work in progress.
 
