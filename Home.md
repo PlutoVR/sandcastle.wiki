@@ -75,13 +75,7 @@ Beyond that, things live where you'll expect them. Physics in `physics.js`, XR I
 `engine.js` also implements an "Engine Editor Camera" of the kind you'd expect in a game engine (for easy scene traversal when working on your app), and decides which scene is loaded into the app. It defaults to using `./src/scenes/defaultScene"`.
 
 # WebXR: General
-<<<<<<< HEAD
 `./src/components/engine/util/SessionHandler.js` is a slight modification of threeJS's "VR Button", that handles graceful entry and exit out of WebXR as well as custom State event dispatching - namely, `xrsessionstarted/ended` and `inputsourceschange`. This allows you to register listeners to those events anywhere in sandcastle simply by importing the `State` singleton (see `xrinput.js` to understand how the input component utilizes these events).  
-=======
-`./src/components/engine/util/SessionHandler.js` is a slight modification of threeJS's "VR Button", that handles graceful entry and exit out of WebXR. You certainly don't have to use it but as of the time of writing, most WebXR scenes do. 
-
-The main modification `SessionHandler` adds to that button's functionality is calling the custom event `xrsessionstarted` on the state component, which in turn informs the `XRInput` component. 
->>>>>>> d85b5d9973b21bb1bd7baa1c110c0cd7f744ba13
 
 # WebXR: Input
 
@@ -100,13 +94,8 @@ XRInput.connected();
 XRInput.disconnected();
 ```
 
-<<<<<<< HEAD
 See the [WebXR Input Explainer](https://github.com/immersive-web/webxr/blob/master/input-explainer.md) for an overview of these events. 
 On `inputsourceschange` (i.e when an XR session is initiated), `XRInput.inputSources` is populated with the session's input sources and `XRInput.controllerGrips` is populated with the controller grips (see the [threeJS docs](https://threejs.org/docs/#api/en/renderers/webxr/WebXRManager.getControllerGrip) to learn about the difference). You can find an example of gamepad data polling in `XRInput.js`'s `debugOutput` method. Again, it is recommended to work in your scene (or another component) and subscribe to methods / poll data from there, rather than in the engine's innards - see the `pongxr` example for a reference. 
-=======
-The controllers and controllerGrips are available on `XRInput.controllers` and `XRInput.controllerGrips`. The former and latter are useful for different purposes - read more [here](https://threejs.org/docs/#api/en/renderers/webxr/WebXRManager.getControllerGrip). As a quick example of the differences, we poll gamepad data from XRInput.controllers, but use XRInput.controllerGrips to create controller RigidBodies. (You can find an example of gamepad data polling in the `debugOutput` method.) 
-Again, it is recommended to work in your scene (or another component) and subscribe to methods / poll data from there, rather than in the engine's innards. 
->>>>>>> d85b5d9973b21bb1bd7baa1c110c0cd7f744ba13
 
 # Scene Navigation
 
@@ -123,7 +112,6 @@ The camera position and rotation persist over refreshes and hot reloads, to simu
 You can maintain state however you want, but a global `state` singleton is available for you to import from `./src/components/engine/state.js`. Out of the box, you can query the following:
 
 ```javascript
-<<<<<<< HEAD
 
 // a globals object for convenience. See the `pongxr` for sample usage. 
 State.globals
@@ -133,10 +121,6 @@ State.isMaster
 
 // is an XR session currently in progress?
 State.isXRSession 
-=======
-// is an XR session currently in progress?
-state.isXRSession 
->>>>>>> d85b5d9973b21bb1bd7baa1c110c0cd7f744ba13
 
 // an easy "pause" toggle to pause physics updates and/or anything else you'd want to implement
 State.isPaused 
@@ -201,14 +185,6 @@ Sandcastle implements Takahiro's [ThreeNetwork](http://takahirox.github.io/Three
 
 As a general conecept you'll want to think of `shared objects` and `local/remote` objects. The `pongxr` example provides instances of both; the "placement cube" is a shared object while the controller-associated paddles are local/remote since they are user-specific. The ball _could_ have been shared except for the conditional rigidbody logic as mentioned in the physics section, and thus it is local/remote. 
 
-<<<<<<< HEAD
-Note that you'll get a networked experience "out of the box" _simply by creating a new PeerConnection object and passing your scene as an argument:
-`const networking = new PeerConnection(scene);`
-(of course, you can call it whatever you want). 
-You can then enter the website from any other tab or browser using the same 4 digit code suffixed to your uri to enter the shared experience. Easy as pie!
-=======
-Sandcastle implements Takahiro's [ThreeNetwork](http://takahirox.github.io/ThreeNetworkDemo/), an elegant and small networking library for threejs. In the implementation's foundation are WebRTC and a Firebase signaling server.
-It is *not* intended for production or anything beyond simple shared user experiences, as the tradeoff is robust scalability and sound infrastructure for out-of-the-box ease-of-use. The main method is currently AddSharedObject() on any threejs scene object. A sample usage of the API:
 
 ```javascript
 import { PeerConnection } from '../../engine/networking/PeerConnection'
@@ -226,38 +202,32 @@ networking.remoteSync.addSharedObject(MyObject);
 // don't forget to also call
 scene.add(MyObject);
 ```
-note that due to the nature of the component, shared objects can't be created until an initial connection has been made to the signaling server. Therefore it is a good practice to encapsulate your scene in an initiation function, then call it when the `peerconnected` event has been called, for example:
+note that due to the nature of the networking, networked objects can't be created until an initial connection has been made to the signaling server. Therefore you'll want to listen for the `open` event to initialize any shared component generation, i.e:
 
-```javascript
-import { Scene } from "three";
-import { PeerConnection } from '../../engine/networking/PeerConnection'
-
-...
-
-const scene = new Scene();
-const networking = new PeerConnection(scene);
-
-scene.initGame = () =>
+```javsacript
+networking.remoteSync.addEventListener("open", (e) =>
 {
-  // various scene setup actions
-}
-
-...
-
-state.eventHandler.addEventListener("peerconnected", (e) =>
-{
-    scene.initGame();
+    initPlacement();
 });
+
 ```
+
+
 You can look at `src/components/engine/networking/PeerConnection.js` to see what happens under the hood. For production-grade apps it's _highly_ recommend you substitute the given Firebase credentials which are shared among all who clone Sandcastle.
 
 ### Usage
-on launch, a link to the shared experience appears at the bottom of the page. Anyone who opens the link has access to the same experience, with any components that have been called `addSharedObject()` on being shared.
+on launch, a link to the shared experience appears at the bottom of the page. Anyone who opens the link has access to the same experience, with any components that have been called `addSharedObject()` or `addLocal/RemoteObject()` being shared.
+Note that you get the networked experience out of the box simply by creating a new PeerConnection object and passing your scene as an argument:
 
-See Takahiro's original repo for more information, and the `src/scenes/networkedTower/scene.js` for a simple example of using networked controllers. 
->>>>>>> d85b5d9973b21bb1bd7baa1c110c0cd7f744ba13
+`const networking = new PeerConnection(scene);`
 
-Streaming, further API clarification, docs: still very much a work in progress.
+(of course, you can call it whatever you want). 
+
+You can then enter the website from any other tab or browser using the same 4 digit code suffixed to your uri to enter the shared experience. Easy as pie! 
+
+See Takahiro's original repo for more information, and the `src/scenes/pongxr/scene.js` for a simple example of using networked controllers. 
+
+further API clarification, docs: still very much a work in progress.
 
 # Build Process / Asset Pipeline
 
@@ -274,9 +244,7 @@ This is a project in its very early stages. You're highly encouraged to experime
 
 * XR Package Integration
 * Expose more of CannonJS in the Physics API
-* Simplify AV streaming in the Networking component
 * Relocate physics to a web worker
-* Tighter physics+networking integration
 * More examples
 * Video tutorials
 * More thorough documentation with implementation examples
