@@ -18,9 +18,9 @@
 
 ### [State and Event Handling](#state-and-event-handling)
 
-* #### [State](#state)
+* #### [State](#state-1)
 
-* #### [Event Handling](#event-handling)
+* #### [Event Handling](#event-handling-1)
 
 ### [Physics](#physics)
 
