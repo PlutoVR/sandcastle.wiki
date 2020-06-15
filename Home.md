@@ -4,25 +4,30 @@
 
 ## Table of Contents
 
-[Introduction](#introduction)
+### [Introduction](#introduction)
 
-[**Important: Browsers, Tooling and the Current State of WebXR**](#important-browsers-tooling-and-the-current-state-of-webxr)
+* #### [**Important: Browsers, Tooling and the Current State of WebXR**](#important-browsers-tooling-and-the-current-state-of-webxr)
 
-[Architecture Overview](#architecture-overview)
+### [Architecture Overview](#architecture-overview)
 
-[WebXR: General](#webxr-general)
+### [WebXR: General](#webxr-general)
 
-[WebXR: Input](#webxr-input)
+### [WebXR: Input](#webxr-input)
 
-[Scene Navigation](#scene-navigation)
+### [Scene Navigation](#scene-navigation)
 
-[State and Event Handling](#state-and-event-handling)
+### [State and Event Handling](#state-and-event-handling)
 
-[Physics](#physics)
+* #### [State](#state)
 
-[Networking](#networking)
+* #### [Event Handling](#event-handling)
 
-[Build Process/Asset Pipeline](#build-process--asset-pipeline)
+### [Physics](#physics)
+
+### [Networking](#networking)
+* #### [Testing Networked Experiences](#testing-networked-experiences)
+
+### [Build Process/Asset Pipeline](#build-process--asset-pipeline)
 
 
 [Contributing/TODO](#contributing--todo)
@@ -44,13 +49,13 @@ Additionally, if you have experience with a realtime 3D engine like Unity, UE4 o
 
 Sandcastle is _**very much**_ a work in progress and while best efforts will be made to keep this wiki up to date, some information here may change over time.
 
-# Important: Browsers, Tooling and the Current State of WebXR
+## Important: Browsers, Tooling and the Current State of WebXR
 
 As of the time of writing, WebXR is a promising new standard for the immersive web that isn't without its growing pains. While eventual mainstream browser adoption is all but guaranteed, the current state of the art presents a few pitfalls and gotchas around experiencing WebXR content on the web. (This problem isn't unique to Sandcastle or any other library for that matter.) It's important to understand that hardware type, operating system and browser choice can all affect the chances of success and finding a path forward can sometimes be nontrivial. 
 
 * As a good sanity check, before any WebXR work always verify you can run the [WebXR Samples](https://immersive-web.github.io/webxr-samples/) on your chosen platforms. These are the authoritative code samples of the spec - written by its authors - and if they don't work for you, chances are nothing else will, either.
 
-## Desktop WebXR:
+### Desktop WebXR:
 * As of the time of writing, Firefox only supports **WebVR**, the previous standard for spatial computing on the web, and will still _seem to_ support many WebXR experiences through polyfills that "translate" the code to WebVR. _This isn't a safe and future-proof practice_ and, as of the time of writing, you're probably better off using another browser.
 
 * Chrome is [fairly advanced](https://caniuse.com/#feat=webxr) in its WebXR Support but not without hiccups. For example, lately support for the Oculus Runtime has been dropped in favor of the OpenXR Runtime which Oculus will roll out soon (but not now), and it is currently unclear if it's possible to run WebXR on Chrome via OpenVR (i.e SteamVR) as well. As a result, using WebXR on latest Chrome/Desktop/Oculus currently requires launching Chrome with [specific flags](https://twitter.com/michaelhazani/status/1263615036146278405?s=20).
@@ -59,7 +64,7 @@ As of the time of writing, WebXR is a promising new standard for the immersive w
 
 * Finally, Firefox and Chrome have a useful [WebXR Browser Extension](https://blog.mozvr.com/webxr-emulator-extension/) that provides the basic features of many of the popular headset currently on the market. Note that the implementation is partial and - in particular - gamepad API input data (controllerjoysticks and buttons) is nonexistent. While you'll get headset and controller position, rotation and some events, you won't be able to simulate the Gamepad API (buttons/joysticks) and probably get false negatives if you poll for those.
 
-## Mobile WebXR:
+### Mobile WebXR:
 * Currently, WebXR works pretty much out of the box on the [Oculus Browser](https://developer.oculus.com/documentation/oculus-browser/) and [Firefox Reality](https://mixedreality.mozilla.org/firefox-reality/). It may work well on other mobile XR browsers as well - if you're interested in any particular combo of hardware, environment and browser, you're advised to look up _recent_ information about it as the state of WebXR is constantly in flux.
 
 # Architecture Overview
@@ -215,7 +220,7 @@ networking.remoteSync.addEventListener("open", (e) =>
 
 You can look at `src/components/engine/networking/PeerConnection.js` to see what happens under the hood. For production-grade apps it's _highly_ recommend you substitute the given Firebase credentials which are shared among all who clone Sandcastle.
 
-### Usage
+## Usage
 on launch, a link to the shared experience appears at the bottom of the page. Anyone who opens the link has access to the same experience, with any components that have been called `addSharedObject()` or `addLocal/RemoteObject()` being shared.
 Note that you get the networked experience out of the box simply by creating a new PeerConnection object and passing your scene as an argument:
 
@@ -223,11 +228,36 @@ Note that you get the networked experience out of the box simply by creating a n
 
 (of course, you can call it whatever you want). 
 
-You can then enter the website from any other tab or browser using the same 4 digit code suffixed to your uri to enter the shared experience. Easy as pie! 
+You can then enter the website from any other tab or browser using the same 4 digit code suffixed to your uri to enter the shared experience. Easy as pie! (See below for testing networked experiences while developing on localHost.)
 
-See Takahiro's original repo for more information, and the `src/scenes/pongxr/scene.js` for a simple example of using networked controllers. 
+See [Takahiro's original repo](https://github.com/takahirox/ThreeNetwork) for more information and examples of `sharedObject` and `localObject`, and the `src/scenes/pongxr/scene.js` for a simple example of using networked controllers with a networked ball. 
 
 further API clarification, docs: still very much a work in progress.
+
+
+## Testing networked experiences
+
+If you wish to test a networked WebXR app, you're going to need to serve it over https since that is part of the spec's requirements (`navigator.xr` simply won't exist without it). The quickest path to get up and running is to install [ngrok](https://ngrok.com/), a tunneling service (with a usable free tier) that can expose a locally served website to the external world over http *as well as* https. (Note that this poses several security risks and you should only use this for testing.) 
+
+Simply run `npm i -g ngrok` to install ngrok globally, after which you'll be able to run the command `ngrok http 1234` to open a tunnel to port 1234, which is the local webpack devserver's port (make sure it is running, of course!). You'll see output along the lines of:
+```
+ngrok by @inconshreveable                                                                                                                                                                                                    (Ctrl+C to quit)
+
+Session Status                online
+Session Expires               7 hours, 59 minutes
+Version                       2.3.35
+Region                        United States (us)
+Web Interface                 http://127.0.0.1:4040
+Forwarding                    http://15511a1da059.ngrok.io -> http://localhost:1234
+Forwarding                    https://15511a1da059.ngrok.io -> http://localhost:1234
+
+Connections                   ttl     opn     rt1     rt5     p50     p90
+                              0       0       0.00    0.00    0.00    0.00
+```
+
+you can then test your work using the `https` link (in this case, `https://15511a1da059.ngrok.io`) from anywhere, having others join networked sessions, etc.
+
+
 
 # Build Process / Asset Pipeline
 
