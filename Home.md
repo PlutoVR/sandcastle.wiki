@@ -80,7 +80,7 @@ Beyond that, things live where you'll expect them. Physics in `physics.js`, XR I
 `engine.js` also implements an "Engine Editor Camera" of the kind you'd expect in a game engine (for easy scene traversal when working on your app), and decides which scene is loaded into the app. It defaults to using `./src/scenes/defaultScene"`.
 
 # WebXR: General
-`./src/components/engine/util/SessionHandler.js` is a slight modification of threeJS's "VR Button", that handles graceful entry and exit out of WebXR as well as custom State event dispatching - namely, `xrsessionstarted/ended` and `inputsourceschange`. This allows you to register listeners to those events anywhere in sandcastle simply by importing the `State` singleton (see `xrinput.js` to understand how the input component utilizes these events).  
+`./src/components/engine/util/webxr/SessionHandler.js` is a slight modification of threeJS's "VR Button", that handles graceful entry and exit out of WebXR as well as custom State event dispatching - namely, `xrsessionstarted/ended` and `inputsourceschange`. This allows you to register listeners to those events anywhere in sandcastle simply by importing the `State` singleton (see `xrinput.js` to understand how the input component utilizes these events).  
 
 # WebXR: Input
 
