@@ -4,33 +4,35 @@
 
 ## Table of Contents
 
-### [Introduction](#introduction)
+### [Introduction](#introduction-1)
 
 * #### [**Important: Browsers, Tooling and the Current State of WebXR**](#important-browsers-tooling-and-the-current-state-of-webxr-1)
 
-### [Architecture Overview](#architecture-overview)
+### [Architecture Overview](#architecture-overview-1)
 
-### [WebXR: General](#webxr-general)
+### [WebXR: General](#webxr-general-1)
 
-### [WebXR: Input](#webxr-input)
+### [WebXR: Input](#webxr-input-1)
 
-### [Scene Navigation](#scene-navigation)
+### [Scene Navigation](#scene-navigation-1)
 
-### [State and Event Handling](#state-and-event-handling)
+### [State and Event Handling](#state-and-event-handling-1)
 
 * #### [State](#state-1)
 
 * #### [Event Handling](#event-handling-1)
 
-### [Physics](#physics)
+### [Physics](#physics-1)
 
-### [Networking](#networking)
+### [Networking](#networking-1)
+
+* #### [Usage](#usage)
+
 * #### [Testing Networked Experiences](#testing-networked-experiences-1)
 
 ### [Build Process/Asset Pipeline](#build-process--asset-pipeline)
 
-
-[Contributing/TODO](#contributing--todo)
+### [Contributing/TODO](#contributing--todo)
 
 ---
 ---
