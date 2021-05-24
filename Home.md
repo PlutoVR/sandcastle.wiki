@@ -125,7 +125,7 @@ const _SCRaycaster = new SCRaycaster(
 
 You then typically use it by calling `_SCRaycaster.getIntersections()` which will get the intersection of the origin object with the target object or array. Usually run within the update loop or as the result of an event. It will return a bool if intersects against a Box3, and an array if intersecting against one or many scene objects.
 
-Finally, you may visualize the rays by calling `_SCRaycaster.visualize(color = "0xffffff", onlyWhenHit = false)`. You may pass a different color as a hex string and a bool to determine whether the ray should be visualized only when a raycast hits the target, or always.
+Finally, you may visualize the rays by calling `_SCRaycaster.visualize(color = 0xffffff, onlyWhenHit = false)`. You may pass a different color as a hex value and a bool to determine whether the ray should be visualized only when a raycast hits the target, or always.
 
 # Scene Navigation
 
