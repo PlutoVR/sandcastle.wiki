@@ -14,7 +14,7 @@
 
 ### [WebXR: Input](#webxr-input-1)
 
-### [WebXR: Raycasting](#webxr-raycsting-1)
+### [WebXR: Raycasting](#webxr-raycasting-1)
 
 ### [Scene Navigation](#scene-navigation-1)
 
