@@ -14,6 +14,8 @@
 
 ### [WebXR: Input](#webxr-input-1)
 
+### [WebXR: Raycasting](#webxr-raycsting-1)
+
 ### [Scene Navigation](#scene-navigation-1)
 
 ### [State and Event Handling](#state-and-event-handling-1)
@@ -103,6 +105,27 @@ XRInput.disconnected();
 
 See the [WebXR Input Explainer](https://github.com/immersive-web/webxr/blob/master/input-explainer.md) for an overview of these events. 
 On `inputsourceschange` (i.e when an XR session is initiated), `XRInput.inputSources` is populated with the session's input sources and `XRInput.controllerGrips` is populated with the controller grips (see the [threeJS docs](https://threejs.org/docs/#api/en/renderers/webxr/WebXRManager.getControllerGrip) to learn about the difference). You can find an example of gamepad data polling in `XRInput.js`'s `debugOutput` method. Again, it is recommended to work in your scene (or another component) and subscribe to methods / poll data from there, rather than in the engine's innards - see the `pongxr` example for a reference. 
+
+# WebXR: Raycasting
+
+Sandcastle ships with `SCRaycaster`, a Raycasting helper, which abstracts away some of the nitty-grittiness of ThreeJS's Raycaster and accommodates common WebXR use case. Grab it by importing it from:
+`import { SCRaycaster } from "../engine/util/webxr/raycaster.ts";`
+
+and declaring an instance with the necessary params:
+```
+const _SCRaycaster = new SCRaycaster(
+  originObject - object to raycast from
+  target - object(s) to raycast to. Can be a mesh, a mesh array or a Box3.
+  direction - The normalized direction vector that gives direction to the ray. Defaults to new Vector3(0,0,-1).
+  isRecursive - If true, it also checks all descendants. Otherwise it only checks intersection with the object. Default is true.
+  near - All results returned are further away than near. Near can't be negative. Default value is 0.1.
+  far - All results returned are closer than far. Far can't be lower than near. Default value is 10.
+)
+```
+
+You then typically use it by calling `_SCRaycaster.getIntersections()` which will get the intersection of the origin object with the target object or array. Usually run within the update loop or as the result of an event. It will return a bool if intersects against a Box3, and an array if intersecting against one or many scene objects.
+
+Finally, you may visualize the rays by calling `_SCRaycaster.visualize(color = "0xffffff", onlyWhenHit = false)`. You may pass a different color as a hex string and a bool to determine whether the ray should be visualized only when a raycast hits the target, or always.
 
 # Scene Navigation
 
