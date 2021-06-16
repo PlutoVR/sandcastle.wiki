@@ -75,20 +75,20 @@ As of the time of writing, WebXR is a promising new standard for the immersive w
 
 If you're familiar with threejs, you're basically already familiar with Sandcastle. Aside from simple, intuitive modularization, a sandcastle app is essentially a WebXR-ready threejs app with a few extra features.
 
-Sandcastle's guts fundamentally live in `src/components/engine/`. A good place to start grokking Sandcastle is `./src/components/engine/engine.js`. This is where the main render loop lives with updates every frame to the rendering, physics, and XR inputs, as well as _any_ function called `Update()` on any Scene object (note the **capital U in Update()**, to disambiguate your custom update methods from several update methods already built into ThreeJS). Engine also exports the Camera, which is the one you'll want to think of as your "main XR Camera".
+Sandcastle's guts fundamentally live in `src/components/engine/`. A good place to start grokking Sandcastle is `./src/components/engine/engine.js`. This is where the main render loop lives with updates every frame to the rendering, physics, and XR inputs, as well as _any_ function called `Update()` on any Scene object (note the **capital U in Update()**, to disambiguate your custom update methods from several update methods already built into ThreeJS). Engine also exports the Camera, which is the one you'll want to think of as your "main XR Camera". Note: despite [known difficulties](https://stackoverflow.com/questions/59554505/how-can-i-get-camera-world-direction-with-webxr), Sandcastle lets you grab and transform the camera's position and rotation directly just as you would any other object.
 
-Modifying this file directly is inadvisable - you can create your own Update() methods wherever you want and they'll get called every frame.
+Modifying this `engine.js` directly is inadvisable - you can create your own Update() methods wherever you want and they'll get called every frame.
 
 Beyond that, things live where you'll expect them. Physics in `physics.js`, XR Input in `xrinput.js`, a state manager and custom event handler in `state.js`. If you ever want to modify any inherent Sandcastle behavior (like rendering transparent backgrounds), the `./engine/` folder is the first place to look. 
 
-`engine.js` also implements an "Engine Editor Camera" of the kind you'd expect in a game engine (for easy scene traversal when working on your app), and decides which scene is loaded into the app. It defaults to using `./src/scenes/defaultScene"`.
+`engine.js` also implements an "Engine Editor Camera" of the kind you'd expect in a game engine (for easy scene traversal when working on your app), and decides which scene is loaded into the app. It defaults to using `./src/scenes/defaultScene"`. 
 
 # WebXR: General
 `./src/components/engine/util/webxr/SessionHandler.js` is a slight modification of threeJS's "VR Button", that handles graceful entry and exit out of WebXR as well as custom State event dispatching - namely, `xrsessionstarted/ended` and `inputsourceschange`. This allows you to register listeners to those events anywhere in sandcastle simply by importing the `State` singleton (see `xrinput.js` to understand how the input component utilizes these events).  
 
 # WebXR: Input
 
-The main motivation in this component is providing out-of-the-box XR input functionality with an `XRInput` singleton that you can subscribe to for events and poll for gamepad (joystick/button) data. You'll note that in debug mode it logs all input data to the console.
+The main motivation in this component is providing out-of-the-box XR input functionality with an `XRInput` singleton that you can subscribe to for events and poll for gamepad (joystick/button) data. You'll note that when `State.debug` is true it logs all input data to the console.
 
 The following events can currently be subscribed to:
 
@@ -104,7 +104,13 @@ XRInput.disconnected();
 ```
 
 See the [WebXR Input Explainer](https://github.com/immersive-web/webxr/blob/master/input-explainer.md) for an overview of these events. 
-On `inputsourceschange` (i.e when an XR session is initiated), `XRInput.inputSources` is populated with the session's input sources and `XRInput.controllerGrips` is populated with the controller grips (see the [threeJS docs](https://threejs.org/docs/#api/en/renderers/webxr/WebXRManager.getControllerGrip) to learn about the difference). You can find an example of gamepad data polling in `XRInput.js`'s `debugOutput` method. Again, it is recommended to work in your scene (or another component) and subscribe to methods / poll data from there, rather than in the engine's innards - see the `pongxr` example for a reference. 
+On `inputsourceschange` (i.e when an XR session is initiated), `XRInput.inputSources` is populated with the session's input sources. You have direct access to the controllers and their controllerGrips (see the [threeJS docs](https://threejs.org/docs/#api/en/renderers/webxr/WebXRManager.getControllerGrip) to learn about the difference) via: 
+- `XRInput.leftController` 
+- `XRInput.rightController` 
+- `XRInput.leftControllerGrip` 
+- `XRInput.rightControllerGrip`. 
+
+You can find an example of gamepad data polling in `XRInput.js`'s `debugOutput` method. Again, it is recommended to work in your scene (or another component) and subscribe to methods / poll data from there, rather than in the engine's innards - see the `pongxr` example for a reference. 
 
 # WebXR: Raycasting
 
